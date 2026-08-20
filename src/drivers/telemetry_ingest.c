@@ -6,11 +6,7 @@
 
 static void cbuf_insert(AppState *state, const TelemetryFrame *frame) {
     WRITE_SLOT(state->telemetry_cursor, frame);
-    if (state->telemetry_cursor + 1 >= &state->shared.queue[QUEUE_SIZE]) {
-        state->telemetry_cursor = &state->shared.queue[0];
-    } else {
-        state->telemetry_cursor++;
-    }
+    state->telemetry_cursor++;
     state->telemetry_frames++;
 }
 
